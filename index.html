@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Strefa Rozrywki</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181c24;
+      --card-hover: #212632;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f5b942;
+      --accent-hover: #ffd166;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --border: #2a3140;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(245, 185, 66, 0.7);
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #111;
+      background: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #252b38;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Ciekawostki */
+    .fact-cat {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(245, 185, 66, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .fact-text {
+      font-size: 1.12rem;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .fact-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .fact-filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+
+    /* Grid for Videos */
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .media-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-info {
+      padding: 12px 14px;
+    }
+
+    .video-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .video-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    /* Games */
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .game-tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .game-tab.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+
+    .game-panel {
+      display: none;
+    }
+
+    .game-panel.active {
+      display: block;
+    }
+
+    /* Reflex game */
+    .reflex-box {
+      height: 220px;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      user-select: none;
+      cursor: pointer;
+      background: #232a38;
+      border: 2px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .reflex-box.waiting {
+      background: #7f1d1d;
+      border-color: #ef4444;
+    }
+
+    .reflex-box.ready {
+      background: #14532d;
+      border-color: #22c55e;
+    }
+
+    /* Tic Tac Toe */
+    .ttt-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 300px;
+      margin: 14px auto;
+    }
+
+    .ttt-cell {
+      aspect-ratio: 1;
+      background: #232a38;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .ttt-cell.x { color: var(--accent); }
+    .ttt-cell.o { color: #60a5fa; }
+
+    /* Quiz */
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      background: #232a38;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quiz-opt.correct {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--success);
+    }
+
+    .quiz-opt.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+    }
+
+    /* Bottom Navigation */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(18, 21, 28, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      z-index: 60;
+    }
+
+    .nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 10px 4px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn span.icon {
+      font-size: 1.3rem;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        Strefa Rozrywki
+      </div>
+      <div class="badge">LIVE</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. CIEKAWOSTKI -->
+    <section id="sec-facts" class="section active">
+      <h1 class="section-title">Ciekawostki dnia</h1>
+      <p class="section-sub">Krótkie fakty, które zaskoczą Cię w 5 sekund.</p>
+
+      <div class="fact-filters" id="fact-filters"></div>
+
+      <div class="card">
+        <span class="fact-cat" id="fact-cat">Kategoria</span>
+        <p class="fact-text" id="fact-text">Ładowanie ciekawostki...</p>
+        <div class="fact-actions">
+          <button class="btn btn-primary" style="flex:1" onclick="nextFact()">Losuj kolejną</button>
+          <button class="btn btn-secondary" onclick="likeFact()" id="fact-like-btn">❤️ 0</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. YOUTUBE -->
+    <section id="sec-youtube" class="section">
+      <h1 class="section-title">YouTube</h1>
+      <p class="section-sub">Wybrane filmiki i szorty do obejrzenia od razu.</p>
+      <div class="media-grid" id="yt-grid"></div>
+    </section>
+
+    <!-- 3. TIKTOK -->
+    <section id="sec-tiktok" class="section">
+      <h1 class="section-title">TikTok</h1>
+      <p class="section-sub">Najciekawsze klipy i szybkie inspiracje.</p>
+      <div class="media-grid" id="tt-grid"></div>
+    </section>
+
+    <!-- 4. MINI-GRY -->
+    <section id="sec-games" class="section">
+      <h1 class="section-title">Mini-gry na telefon</h1>
+      <p class="section-sub">Proste gry dotykowe na nudę i przerwę.</p>
+
+      <div class="game-tabs">
+        <button class="game-tab active" onclick="switchGame('reflex', this)">⚡ Refleks</button>
+        <button class="game-tab" onclick="switchGame('ttt', this)">❌ Kółko/Krzyżyk</button>
+        <button class="game-tab" onclick="switchGame('quiz', this)">🧠 Quiz</button>
+      </div>
+
+      <!-- Refleks -->
+      <div id="game-reflex" class="game-panel active card">
+        <div id="reflex-box" class="reflex-box" onclick="handleReflexClick()">
+          Kliknij, aby rozpocząć test refleksu
+        </div>
+        <div style="display:flex; justify-content:space-between; color:var(--muted); font-size:0.9rem;">
+          <span id="reflex-last">Ostatni wynik: —</span>
+          <span id="reflex-best">Rekord: —</span>
+        </div>
+      </div>
+
+      <!-- Kółko i krzyżyk -->
+      <div id="game-ttt" class="game-panel card">
+        <div style="text-align:center; font-weight:700; margin-bottom:6px;" id="ttt-status">Twój ruch (X)</div>
+        <div class="ttt-board" id="ttt-board"></div>
+        <button class="btn btn-secondary btn-full" onclick="resetTTT()">Zagraj od nowa</button>
+      </div>
+
+      <!-- Quiz -->
+      <div id="game-quiz" class="game-panel card">
+        <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--muted); margin-bottom:10px;">
+          <span id="quiz-progress">Pytanie 1/4</span>
+          <span id="quiz-score">Punkty: 0</span>
+        </div>
+        <h3 id="quiz-q" style="font-size:1.1rem; line-height:1.4;"></h3>
+        <div class="quiz-options" id="quiz-options"></div>
+        <button class="btn btn-primary btn-full" id="quiz-next" style="display:none; margin-top:14px;" onclick="nextQuiz()">Następne pytanie</button>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <div class="nav-inner">
+      <button class="nav-btn active" onclick="switchTab('sec-facts', this)">
+        <span class="icon">💡</span>
+        <span>Ciekawostki</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('sec-youtube', this)">
+        <span class="icon">▶️</span>
+        <span>YouTube</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('sec-tiktok', this)">
+        <span class="icon">🎵</span>
+        <span>TikTok</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('sec-games', this)">
+        <span class="icon">🎮</span>
+        <span>Mini-gry</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // =========================================================================
+    //  TUTAJ EDYTUJESZ TREŚCI (TYLKO TY PRZEZ EDYCJĘ PLIKU NA GITHUBIE)
+    // =========================================================================
+
+    const CIEKAWOSTKI = [
+      { id: 1, cat: "Nauka", text: "Miód nigdy się nie psuje. Archeolodzy znaleźli w egipskich grobowcach słoiki z miodem sprzed 3000 lat, który wciąż nadawał się do jedzenia." },
+      { id: 2, cat: "Kosmos", text: "Jeden dzień na Wenus jest dłuższy niż jej rok. Planeta obraca się wokół własnej osi wolniej, niż okrąża Słońce." },
+      { id: 3, cat: "Zwierzęta", text: "Ośmiornice mają trzy serca, a ich krew jest niebieska ze względu na obecność miedzi zamiast żelaza." },
+      { id: 4, cat: "Świat", text: "W Japonii jest więcej automatów sprzedających niż... ludzi mieszkających w niejednym dużym europejskim mieście — około 1 automat na 25 mieszkańców." },
+      { id: 5, cat: "Technologia", text: "Pierwsza myszka komputerowa została zbudowana w 1964 roku z drewna i miała tylko jeden przycisk." }
+    ];
+
+    // Podaj ID filmu z YouTube (np. z linku https://www.youtube.com/watch?v=dQw4w9WgXcQ wpisujesz samo dQw4w9WgXcQ)
+    const YOUTUBE_VIDEOS = [
+      {
+        title: "Przykładowy film #1",
+        desc: "Tutaj wpisz krótki opis swojego filmu lub szorta.",
+        youtubeId: "aqz-KE-bpKQ"
+      },
+      {
+        title: "Przykładowy film #2",
+        desc: "Drugi filmik — wystarczy podmienić youtubeId w kodzie.",
+        youtubeId: "ScMzIvxBSi4"
+      }
+    ];
+
+    // Lista linków do TikToka (użytkownik klika i ogląda na TikToku, więc strona nie muli telefonu)
+    const TIKTOK_CLIPS = [
+      {
+        title: "Śmieszny klip #1",
+        desc: "Podmień URL poniżej na link do swojego TikToka.",
+        url: "https://www.tiktok.com/"
+      },
+      {
+        title: "Ciekawostka wideo #2",
+        desc: "Kolejny przykładowy kafelek TikTok.",
+        url: "https://www.tiktok.com/"
+      }
+    ];
+
+    // Pytania do mini-gry Quiz
+    const QUIZ_DATA = [
+      {
+        q: "Ile serc ma ośmiornica?",
+        options: ["1", "2", "3", "4"],
+        answer: 2
+      },
+      {
+        q: "Na której planecie dzień trwa dłużej niż rok?",
+        options: ["Mars", "Wenus", "Jowisz", "Merkury"],
+        answer: 1
+      },
+      {
+        q: "Z czego była zrobiona pierwsza myszka komputerowa?",
+        options: ["Z plastiku", "Z aluminium", "Z drewna", "Ze szkła"],
+        answer: 2
+      },
+      {
+        q: "Który produkt spożywczy praktycznie się nie psuje?",
+        options: ["Miód", "Mleko", "Chleb", "Masło"],
+        answer: 0
+      }
+    ];
+
+    // =========================================================================
+    //  LOGIKA STRONY (NIE MUSISZ TU NIC ZMIENIAĆ)
+    // =========================================================================
+
+    function switchTab(sectionId, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- Ciekawostki ---
+    let currentCat = "Wszystkie";
+    let currentFact = null;
+    const likes = JSON.parse(localStorage.getItem('sr_likes') || '{}');
+
+    function initFacts() {
+      const cats = ["Wszystkie", ...new Set(CIEKAWOSTKI.map(f => f.cat))];
+      const container = document.getElementById('fact-filters');
+      container.innerHTML = cats.map(c =>
+        `<button class="chip ${c === currentCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
+      ).join('');
+      nextFact();
+    }
+
+    function setCat(cat) {
+      currentCat = cat;
+      initFacts();
+    }
+
+    function nextFact() {
+      const pool = currentCat === "Wszystkie" ? CIEKAWOSTKI : CIEKAWOSTKI.filter(f => f.cat === currentCat);
+      if (!pool.length) return;
+      let chosen = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && currentFact && chosen.id === currentFact.id) {
+        chosen = pool[(pool.indexOf(chosen) + 1) % pool.length];
+      }
+      currentFact = chosen;
+      document.getElementById('fact-cat').textContent = chosen.cat;
+      document.getElementById('fact-text').textContent = chosen.text;
+      updateLikeBtn();
+    }
+
+    function likeFact() {
+      if (!currentFact) return;
+      likes[currentFact.id] = (likes[currentFact.id] || 0) + 1;
+      localStorage.setItem('sr_likes', JSON.stringify(likes));
+      updateLikeBtn();
+    }
+
+    function updateLikeBtn() {
+      const count = currentFact ? (likes[currentFact.id] || 0) : 0;
+      document.getElementById('fact-like-btn').textContent = `❤️ ${count}`;
+    }
+
+    // --- YouTube & TikTok ---
+    function renderMedia() {
+      const ytGrid = document.getElementById('yt-grid');
+      ytGrid.innerHTML = YOUTUBE_VIDEOS.map(v => `
+        <div class="video-card">
+          <div class="video-frame">
+            <iframe src="https://www.youtube.com/embed/${v.youtubeId}" title="${v.title}" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-info">
+            <div class="video-title">${v.title}</div>
+            <div class="video-desc">${v.desc}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const ttGrid = document.getElementById('tt-grid');
+      ttGrid.innerHTML = TIKTOK_CLIPS.map(t => `
+        <div class="card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:1.8rem; margin-bottom:8px;">🎵</div>
+            <div class="video-title">${t.title}</div>
+            <div class="video-desc">${t.desc}</div>
+          </div>
+          <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full" style="text-decoration:none; margin-top:8px;">Otwórz na TikToku</a>
+        </div>
+      `).join('');
+    }
+
+    // --- Mini-gry ---
+    function switchGame(name, btn) {
+      document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('game-' + name).classList.add('active');
+      document.querySelectorAll('.game-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // 1. Refleks
+    let reflexState = 'idle';
+    let reflexTimer = null;
+    let reflexStart = 0;
+    let reflexBest = localStorage.getItem('sr_reflex_best');
+    if (reflexBest) document.getElementById('reflex-best').textContent = `Rekord: ${reflexBest} ms`;
+
+    function handleReflexClick() {
+      const box = document.getElementById('reflex-box');
+      if (reflexState === 'idle') {
+        reflexState = 'waiting';
+        box.className = 'reflex-box waiting';
+        box.textContent = 'Czekaj na zielony...';
+        reflexTimer = setTimeout(() => {
+          reflexState = 'ready';
+          reflexStart = performance.now();
+          box.className = 'reflex-box ready';
+          box.textContent = 'KLIKNIJ TERAZ!';
+        }, 1200 + Math.random() * 2500);
+      } else if (reflexState === 'waiting') {
+        clearTimeout(reflexTimer);
+        reflexState = 'idle';
+        box.className = 'reflex-box';
+        box.textContent = 'Za wcześnie! Kliknij, aby spróbować ponownie.';
+      } else if (reflexState === 'ready') {
+        const ms = Math.round(performance.now() - reflexStart);
+        reflexState = 'idle';
+        box.className = 'reflex-box';
+        box.textContent = `${ms} ms! Kliknij, aby zagrać znowu.`;
+        document.getElementById('reflex-last').textContent = `Ostatni wynik: ${ms} ms`;
+        if (!reflexBest || ms < Number(reflexBest)) {
+          reflexBest = ms;
+          localStorage.setItem('sr_reflex_best', reflexBest);
+          document.getElementById('reflex-best').textContent = `Rekord: ${reflexBest} ms`;
+        }
+      }
+    }
+
+    // 2. Kółko i krzyżyk (gracz vs prosty komputer)
+    let tttBoard = Array(9).fill('');
+    let tttActive = true;
+    const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+    function renderTTT() {
+      const board = document.getElementById('ttt-board');
+      board.innerHTML = tttBoard.map((val, i) =>
+        `<div class="ttt-cell ${val.toLowerCase()}" onclick="playTTT(${i})">${val}</div>`
+      ).join('');
+    }
+
+    function checkWinner(b) {
+      for (const [a, c, d] of wins) {
+        if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+      }
+      return b.includes('') ? null : 'draw';
+    }
+
+    function playTTT(i) {
+      if (!tttActive || tttBoard[i]) return;
+      tttBoard[i] = 'X';
+      renderTTT();
+      let res = checkWinner(tttBoard);
+      if (res) return endTTT(res);
+
+      document.getElementById('ttt-status').textContent = 'Ruch komputera (O)...';
+      tttActive = false;
+      setTimeout(() => {
+        const empty = tttBoard.map((v, idx) => v === '' ? idx : -1).filter(idx => idx !== -1);
+        if (empty.length) {
+          const pick = empty[Math.floor(Math.random() * empty.length)];
+          tttBoard[pick] = 'O';
+        }
+        renderTTT();
+        res = checkWinner(tttBoard);
+        if (res) return endTTT(res);
+        tttActive = true;
+        document.getElementById('ttt-status').textContent = 'Twój ruch (X)';
+      }, 300);
+    }
+
+    function endTTT(res) {
+      tttActive = false;
+      document.getElementById('ttt-status').textContent =
+        res === 'draw' ? 'Remis!' : res === 'X' ? 'Wygrałeś! 🎉' : 'Wygrał komputer (O)';
+    }
+
+    function resetTTT() {
+      tttBoard = Array(9).fill('');
+      tttActive = true;
+      document.getElementById('ttt-status').textContent = 'Twój ruch (X)';
+      renderTTT();
+    }
+
+    // 3. Quiz
+    let qIdx = 0;
+    let qScore = 0;
+
+    function renderQuiz() {
+      const item = QUIZ_DATA[qIdx];
+      document.getElementById('quiz-progress').textContent = `Pytanie ${qIdx + 1}/${QUIZ_DATA.length}`;
+      document.getElementById('quiz-score').textContent = `Punkty: ${qScore}`;
+      document.getElementById('quiz-q').textContent = item.q;
+      document.getElementById('quiz-next').style.display = 'none';
+      document.getElementById('quiz-options').innerHTML = item.options.map((opt, idx) =>
+        `<button class="quiz-opt" onclick="answerQuiz(${idx}, this)">${opt}</button>`
+      ).join('');
+    }
+
+    function answerQuiz(idx, btn) {
+      const item = QUIZ_DATA[qIdx];
+      const buttons = document.querySelectorAll('.quiz-opt');
+      buttons.forEach(b => b.disabled = true);
+      if (idx === item.answer) {
+        btn.classList.add('correct');
+        qScore++;
+      } else {
+        btn.classList.add('wrong');
+        buttons[item.answer].classList.add('correct');
+      }
+      document.getElementById('quiz-score').textContent = `Punkty: ${qScore}`;
+      const nextBtn = document.getElementById('quiz-next');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = qIdx + 1 < QUIZ_DATA.length ? 'Następne pytanie' : 'Zagraj od nowa';
+    }
+
+    function nextQuiz() {
+      if (qIdx + 1 < QUIZ_DATA.length) {
+        qIdx++;
+      } else {
+        qIdx = 0;
+        qScore = 0;
+      }
+      renderQuiz();
+    }
+
+    // Start
+    initFacts();
+    renderMedia();
+    renderTTT();
+    renderQuiz();
+  </script>
+</body>
+</html>
